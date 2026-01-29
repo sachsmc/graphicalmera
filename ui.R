@@ -14,8 +14,7 @@ fluidPage(
             # Web interface JavaScript for drawing digraphs:
             tags$script(src = "js/dagitty.js"),
             tags$script(src = "js/example-dags.js"), 
-            tags$script(src = "js/main.js"), 
-            tags$script(src = "js/base64.js")
+            tags$script(src = "js/main.js")
         ),
         tags$meta(
           name = "viewport", 
@@ -53,4 +52,3 @@ fluidPage(
         ), 
         tags$script(src = "js/init.js")
 )
-

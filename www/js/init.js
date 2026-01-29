@@ -1,19 +1,5 @@
-var redraw;
-	var renderer;
-	var layouter;
-	var height = 1000;
-	var width = 600;
-	var mouse_on_canvas;
-	var resize_timeout;
-	var mouse_x = 0;
-	var mouse_y = 0;
-
 	var Model = {
-		dag : null, 
-		dag_active_bias_graph : null,
-		dag_ancestor_moral_graph : null,
-		dag_ancestor_pair_graph : null,
-		dag_model_text_data : null
+		dag : null
 	};
 
 	var DAGittyControl;
@@ -38,7 +24,6 @@ var redraw;
 				if( !g.getVertex(document.getElementById("variable_id").value) ){
 					document.getElementById("variable_id").value = ''
 				}
-				displayGeneralInfo()
 				GUI.refresh_variable_status()
 				$("#adj_matrix").trigger("graphChange")
 				
@@ -78,22 +63,7 @@ var redraw;
 			}
 		);
 
-		var getid = (function(){
-			var regexS = "[\\?&]id=([^&#]*)";
-			var regex = new RegExp(regexS);
-			var results = regex.exec(window.location.search);
-			if(results == null)
-				return "";
-			else
-				return decodeURIComponent(results[1].replace(/\+/g, " "));
-		})();
-
-		if( getid ){
-			// load user-supplied model
-			loadOnline( "dagitty.net/m"+getid );
-		} else {
-			DAGittyControl.graphChanged();
-		}
+		DAGittyControl.graphChanged();
 
 		document.onkeydown = function(e){
 			if( e.keyCode == 27 ){
@@ -101,8 +71,6 @@ var redraw;
 				DAGittyControl.getView().closeDialog()
 			}
 		}
-		
-		$("#adj_matrix").on("graphChange", function(){console.log(Model.dag.toString())})
 		
 		var binding = new Shiny.InputBinding();
 
