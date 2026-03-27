@@ -27,11 +27,7 @@ fluidPage(
         #helptextUI("helptext"),
         # Interactive DAG input GUI:
         dagUI(),
-        actionButton(
-          inputId = "ivex", 
-          label = "Run the classic IV example", 
-          style = "background-color: #34c0eb"
-        ),
+        
         # Return to R the drawn DAG with attributes:
         actionButton(
             inputId = "endbtn",
